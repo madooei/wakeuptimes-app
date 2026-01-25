@@ -3,18 +3,21 @@ function calcWakeUpTimes() {
   fallAsleepTime.setMinutes(fallAsleepTime.getMinutes() + 14);
 
   const wakeUpTime = new Date(fallAsleepTime);
-  const wakeUpTimes = [];
+  wakeUpHoursDiv.innerHTML = ""; // 👀 Clear previous results
 
   for (let i = 1; i <= 6; i++) {
     wakeUpTime.setMinutes(wakeUpTime.getMinutes() + 90);
     const timeString = wakeUpTime.toLocaleTimeString("en-US", {
       timeStyle: "short",
     });
-    wakeUpTimes.push(timeString);
-  }
 
-  console.log("Wake-up times:", wakeUpTimes.join(", "));
+    const cycleDiv = document.createElement("div");
+    cycleDiv.setAttribute("id", `cycle-${i}`);
+    cycleDiv.textContent = timeString;
+    wakeUpHoursDiv.appendChild(cycleDiv);
+  }
 }
 
 const calcBtn = document.getElementById("calc-btn");
+const wakeUpHoursDiv = document.getElementById("wakeup-hours-div");
 calcBtn.onclick = calcWakeUpTimes;
