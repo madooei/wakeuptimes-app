@@ -17,8 +17,23 @@ function calcWakeUpTimes() {
     cycleDiv.textContent = timeString;
     wakeUpHoursDiv.appendChild(cycleDiv);
   }
+
+  promptSection.classList.add("hidden");
+  resultSection.classList.remove("hidden");
+}
+
+function goBack() {
+  promptSection.classList.remove("hidden");
+  resultSection.classList.add("hidden");
 }
 
 const calcBtn = document.getElementById("calc-btn");
 const wakeUpHoursDiv = document.getElementById("wakeup-hours-div");
+const resultSection = document.getElementById("result-section");
+const promptSection = document.getElementById("prompt-section");
+const returnBtn = document.getElementById("return-btn");
+const refreshBtn = document.getElementById("refresh-btn");
+
 calcBtn.onclick = calcWakeUpTimes;
+returnBtn.onclick = goBack;
+refreshBtn.onclick = calcWakeUpTimes;
